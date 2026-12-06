@@ -8,7 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<!-- ?v= — номер версии: увеличивайте после правок в assets/, чтобы браузеры не показывали старые файлы из кэша -->
+<link rel="stylesheet" href="assets/style.css?v=2">
 </head>
 <body>
 <div style="overflow: hidden">
@@ -222,13 +223,13 @@
     <label for="cartNote" class="mono">Комментарий к заказу</label>
     <textarea id="cartNote" rows="2" placeholder="Адрес доставки, размер, удобное время"></textarea>
     <div class="cart-total"><span>Итого</span><span id="cartTotal"></span></div>
-    <button type="button" id="cartOrder" class="cart-order"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l7 2.5L13 21z"/><path d="m10 13.5 4.5-4.5"/></svg>Оформить в Telegram</button>
+    <a id="cartOrder" class="cart-order" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l7 2.5L13 21z"/><path d="m10 13.5 4.5-4.5"/></svg>Оформить в Telegram</a>
     <p id="cartHint" class="cart-hint mono" aria-live="polite"></p>
     <button type="button" id="cartClear" class="cart-clear">Очистить корзину</button>
   </div>
 </aside>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=2"></script>
 </body>
 </html>

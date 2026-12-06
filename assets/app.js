@@ -237,6 +237,7 @@
         '</li>';
     }).join('');
     $('cartTotal').textContent = money(cartTotal(ls));
+    updateOrderLink();
   }
 
   // открытие / закрытие
@@ -309,15 +310,24 @@
     if (note) out.push('Комментарий: ' + note);
     return out.join('\n');
   }
-  $('cartOrder').disabled = !tgReady;
-  if (!tgReady) $('cartHint').textContent = 'Контакт для заказов ещё не указан';
+  // «Оформить» — обычная ссылка с актуальным текстом заказа: браузер открывает её сам,
+  // поэтому её не блокируют ни защита от всплывающих окон, ни встроенные браузеры приложений
+  function updateOrderLink() {
+    if (tgReady) $('cartOrder').href = 'https://t.me/' + tg + '?text=' + encodeURIComponent(orderText());
+  }
+  if (!tgReady) {
+    $('cartOrder').setAttribute('aria-disabled', 'true');
+    $('cartHint').textContent = 'Контакт для заказов ещё не указан';
+  }
+  $('cartNote').addEventListener('input', updateOrderLink);
   $('cartOrder').addEventListener('click', function () {
-    var text = orderText();
-    // копируем до открытия новой вкладки: после неё страница теряет фокус и буфер обмена недоступен
-    if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () {
-      $('cartHint').textContent = 'Текст заказа скопирован — если чат открылся пустым, просто вставьте его.';
-    }, function () {});
-    window.open('https://t.me/' + tg + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    if (!tgReady) return;
+    // копия текста в буфер — на случай, если приложение Telegram не подставит его само
+    try {
+      navigator.clipboard.writeText(orderText()).then(function () {
+        $('cartHint').textContent = 'Текст заказа скопирован — если чат открылся пустым, просто вставьте его.';
+      }, function () {});
+    } catch (e) { /* буфер обмена недоступен — ссылка всё равно откроется */ }
   });
   if (tgReady) {
     var tgLink = $('tgLink');
